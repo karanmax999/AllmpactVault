@@ -1,0 +1,32 @@
+Create a Solidity/Hardhat-based DeFi hackathon project called "AIImpactVault" with the following structure and content:
+
+1. contracts/
+    - AIImpactVault.sol:
+        - ERC-4626-compliant vault contract.
+        - Supports multiple protocol adapters for Aave, Morpho, Kalani, Uniswap.
+        - Includes admin (owner) and AI agent control logic.
+        - Functions: addAdapter(), rebalance(), deposit(), withdraw(), etc.
+    - adapters/
+        - IAIAdapter.sol: Standard interface for adapter contracts (deposit, withdraw, getAPY).
+        - AaveAdapter.sol: Example adapter (stub for Aave protocol core methods).
+        - MorphoAdapter.sol: Example adapter (stub for Morpho protocol).
+        - KalaniAdapter.sol: Adapter (empty for future).
+        - UniV4Adapter.sol: Adapter and basic example for Uniswap v4 pool/hook interaction.
+    - hooks/
+        - PublicGoodHook.sol: Sample Uniswap v4 hook for yield allocation.
+    - interfaces/
+        - Any ERC20/ERC4626 or protocol interfaces needed by adapters.
+2. scripts/
+    - deploy.js: Script to deploy vault and adapters.
+    - rebalance.js: Script to simulate AI-driven strategy.
+3. test/
+    - AIImpactVault.test.js: Tests for vault deposits, withdrawals, rebalancing logic, adapter interactions.
+4. README.md:
+    - Clear intro ("AIImpactVault: Cross-Protocol AI-Driven ERC-4626 Vault for Optimized Yield + Public Goods")
+    - How the vault works (aggregator, risk/impact slider, adapters, hooks, future AI integration)
+    - Quick start instructions for Hardhat / Replit (install, compile, test, deploy, simulate AI)
+5. package.json and hardhat.config.js preconfigured (setup for OpenZeppelin, dotenv, ethers).
+
+Initialize the workspace so that it is ready for quick coding—preinstall @openzeppelin/contracts, ethers, dotenv, and hardhat. Include placeholder comments in all contract files so I can rapidly start customizing logic for the hackathon.
+
+Do NOT generate any frontend code at this stage: focus on contracts, adapters, hooks, and basic scripts/tests.
