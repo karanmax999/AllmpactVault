@@ -1,0 +1,30 @@
+{
+  "name": "aiimpactvault",
+  "version": "1.0.0",
+  "description": "Cross-Protocol AI-Driven ERC-4626 Vault for Optimized Yield + Public Goods",
+  "main": "index.js",
+  "scripts": {
+    "test": "hardhat test",
+    "compile": "hardhat compile",
+    "deploy": "hardhat run scripts/deploy.js",
+    "rebalance": "node scripts/rebalance.js"
+  },
+  "keywords": [
+    "defi",
+    "erc4626",
+    "vault",
+    "yield",
+    "ai"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "hardhat": "^2.19.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.0",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.9.0"
+  }
+}
