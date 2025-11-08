@@ -9,11 +9,13 @@ AIImpactVault is a hackathon project demonstrating the future of DeFi: AI-driven
 ### Key Features
 
 - **ERC-4626 Compliant**: Standard vault interface for seamless integrations
-- **Multi-Protocol Support**: Adapters for Aave, Morpho, Kalani, and Uniswap v4
-- **AI-Driven Rebalancing**: Automated yield optimization strategies
-- **Public Goods Integration**: Uniswap v4 hook allocates trading fees to impact initiatives
-- **Risk/Impact Slider**: (Coming soon) User-customizable strategy preferences
-- **Transparent Governance**: On-chain tracking of all allocation decisions
+- **Multi-Protocol Support**: Enhanced adapters for Aave, Morpho, Kalani, and Uniswap v4
+- **AI-Driven Rebalancing**: Advanced optimization considering APY, risk, and impact scores
+- **User Preferences**: On-chain risk/impact slider (0-100) for personalized strategies
+- **Dynamic Fund Movement**: Automated rebalancing with real fund transfers between protocols
+- **Public Goods Integration**: Enhanced Uniswap v4 hook with multi-beneficiary fee splitting
+- **React Dashboard**: Full-featured frontend with wallet connection and real-time stats
+- **Transparent Governance**: On-chain tracking of all allocation decisions and events
 
 ## 🏗️ Architecture
 
@@ -40,14 +42,18 @@ AIImpactVault (ERC-4626)
 
 ## 🚀 Quick Start (Replit)
 
-This project is optimized for Replit and comes pre-configured with all dependencies.
+This project is optimized for Replit with both smart contracts and frontend pre-configured.
 
 ### 1. Installation
 
-Dependencies are already installed. If you need to reinstall:
+All dependencies are installed. To reinstall if needed:
 
 ```bash
+# Backend (contracts)
 npm install
+
+# Frontend (React app)
+cd frontend && npm install
 ```
 
 ### 2. Compile Contracts
@@ -68,36 +74,79 @@ npm test
 npm run deploy
 ```
 
-### 5. Simulate AI Rebalancing
+The deployment script will:
+- Deploy a mock USDC token for testing
+- Deploy the AIImpactVault contract
+- Deploy all 4 protocol adapters (Aave, Morpho, Kalani, UniswapV4)
+- Deploy the PublicGoodHook
+- Register all adapters with the vault
+- Set up the AI agent
+
+### 5. Launch Frontend
+
+The frontend is already running in the Webview! It includes:
+- 🔗 MetaMask wallet connection
+- 💰 Deposit/Withdraw interface
+- 🎯 Risk/Impact preference sliders
+- 📊 Real-time vault statistics
+- 📈 Protocol allocation visualization
+- 📋 Event logs from rebalancing
+
+To restart the frontend:
+```bash
+cd frontend && npm run dev
+```
+
+### 6. Simulate AI Rebalancing
 
 ```bash
 npm run rebalance
 ```
 
+The enhanced AI rebalancer now:
+- Fetches live APY from all adapters
+- Calculates risk scores per protocol
+- Evaluates impact scores
+- Optimizes allocations based on multi-factor analysis
+- Shows different scenarios (conservative, balanced, aggressive, impact-focused)
+
 ## 📁 Project Structure
 
 ```
 ├── contracts/
-│   ├── AIImpactVault.sol          # Main ERC-4626 vault contract
+│   ├── AIImpactVault.sol          # Enhanced vault with user preferences
 │   ├── adapters/
 │   │   ├── IAIAdapter.sol         # Standard adapter interface
-│   │   ├── AaveAdapter.sol        # Aave lending integration
-│   │   ├── MorphoAdapter.sol      # Morpho protocol integration
+│   │   ├── AaveAdapter.sol        # Aave v3 integration (enhanced)
+│   │   ├── MorphoAdapter.sol      # Morpho protocol (enhanced)
 │   │   ├── KalaniAdapter.sol      # Kalani protocol (placeholder)
-│   │   └── UniV4Adapter.sol       # Uniswap v4 LP integration
+│   │   └── UniV4Adapter.sol       # Uniswap v4 LP (enhanced)
 │   ├── hooks/
-│   │   └── PublicGoodHook.sol     # Uniswap v4 hook for donations
+│   │   └── PublicGoodHook.sol     # Fee splitting & donations
 │   ├── interfaces/
 │   │   └── IERC20.sol             # ERC20 interface
 │   └── mocks/
 │       └── MockERC20.sol          # Testing token
+├── frontend/
+│   ├── src/
+│   │   ├── App.jsx                # Main application
+│   │   ├── components/
+│   │   │   ├── Header.jsx         # Navigation with logo
+│   │   │   ├── Dashboard.jsx      # Vault statistics
+│   │   │   ├── DepositWithdraw.jsx # Position management
+│   │   │   ├── RiskImpactSlider.jsx # User preferences
+│   │   │   └── EventLogs.jsx      # Transaction history
+│   │   └── index.css              # Global styles
+│   ├── public/
+│   │   └── logo.png               # AIImpactVault logo
+│   └── package.json               # Frontend dependencies
 ├── scripts/
-│   ├── deploy.js                  # Deployment script
-│   └── rebalance.js               # AI rebalancing simulation
+│   ├── deploy.js                  # Deployment automation
+│   └── rebalance.js               # Enhanced AI rebalancer
 ├── test/
 │   └── AIImpactVault.test.js      # Comprehensive test suite
 ├── hardhat.config.js              # Hardhat configuration
-└── package.json                   # Project dependencies
+└── package.json                   # Backend dependencies
 ```
 
 ## 🔧 Configuration

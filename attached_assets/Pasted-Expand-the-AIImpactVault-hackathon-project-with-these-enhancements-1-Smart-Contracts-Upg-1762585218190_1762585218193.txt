@@ -1,0 +1,32 @@
+Expand the AIImpactVault hackathon project with these enhancements:
+
+1. Smart Contracts
+    - Upgrade AIImpactVault.sol to implement dynamic rebalancing using user risk/impact scores:
+        - Add setUserPreferences(address user, uint8 risk, uint8 impact) for user customizable scoring.
+        - Add governance (admin) controls for protocol adapter management.
+        - Complete rebalance() to split assets across adapters based on APY and impact scores supplied by off-chain AI agent.
+    - Flesh out adapters (AaveAdapter, MorphoAdapter, UniV4Adapter) with minimal real protocol interactions (use mainnet/testnet contract addresses and method signatures).
+    - In PublicGoodHook.sol, implement fee split logic and donation triggers for onchain public goods vaults.
+2. AI Agent Logic
+    - In scripts/rebalance.js, simulate fetching live APY, protocol risk, impact scores, and use them to optimize allocations.
+    - Add logic to batch process and rebalance all user deposits automatically via the vault contract.
+    - Use real API endpoints or mock responses for APYs and protocol risk scores.
+
+3. Frontend (optional, if desired at this stage)
+    - rudimentary React dashboard in a new frontend/ folder:
+        - Connect wallet (MetaMask), allow deposits/withdrawals.
+        - Display user’s vault shares, protocol allocations, and real-time yield + impact stats.
+        - Implement risk/impact slider (update preferences on the vault contract with ethers.js).
+        - Show logs of rebalancing events (read from contract events).
+ 
+4. Testing & Documentation
+    - Expand AIImpactVault.test.js to cover edge cases: preference changes, rebalancing with different protocol adapters, withdrawal/fee edge cases.
+    - Update README.md with architecture diagrams, protocol details, risk/impact algorithm description, and hackathon demo instructions.
+
+5. Deployment
+    - Add scripts for deploying to Sepolia or any supported testnet (update .env.example with RPC_URL, PRIVATE_KEY).
+    - Document quick deployment and AI simulation steps in replit.md.
+
+Move TODO comments in contracts toward functional code. Prioritize rebalancing, preference handling, and Uniswap v4 hook logic for hackathon demo value.
+
+Let me know when each section is ready and I’ll help with advanced implementation, bug fixes, frontend integration, or live testnet deployment!

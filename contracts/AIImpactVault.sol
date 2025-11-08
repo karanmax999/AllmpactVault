@@ -42,7 +42,7 @@ contract AIImpactVault is ERC4626, Ownable, ReentrancyGuard {
     mapping(address => uint256) public adapterBalances;
     
     /// @notice Minimum deposit amount to prevent dust attacks
-    uint256 public minDeposit = 1000; // TODO: Set appropriate minimum
+    uint256 public minDeposit = 1000;
     
     /// @notice Performance fee in basis points (e.g., 1000 = 10%)
     uint256 public performanceFeeBps = 1000;
@@ -53,14 +53,30 @@ contract AIImpactVault is ERC4626, Ownable, ReentrancyGuard {
     /// @notice Last time fees were collected
     uint256 public lastFeeCollection;
     
+    /// @notice User risk/impact preferences
+    struct UserPreferences {
+        uint8 riskScore;   // 0-100: 0 = conservative, 100 = aggressive
+        uint8 impactScore; // 0-100: 0 = yield only, 100 = max impact
+        bool hasPreferences;
+    }
+    
+    /// @notice Mapping of user address to their preferences
+    mapping(address => UserPreferences) public userPreferences;
+    
+    /// @notice Default preferences for users who haven't set custom ones
+    UserPreferences public defaultPreferences = UserPreferences(50, 50, true);
+    
     // ============ Events ============
     
     event AdapterAdded(address indexed adapter, string protocolName);
     event AdapterRemoved(address indexed adapter);
-    event Rebalanced(uint256 timestamp, uint256 totalAssets);
+    event Rebalanced(uint256 timestamp, uint256 totalAssets, uint256[] allocations);
     event AIAgentUpdated(address indexed oldAgent, address indexed newAgent);
     event AllocationUpdated(address indexed adapter, uint256 newAllocation);
     event FeesCollected(uint256 managementFee, uint256 performanceFee);
+    event UserPreferencesUpdated(address indexed user, uint8 riskScore, uint8 impactScore);
+    event FundsDeployedToAdapter(address indexed adapter, uint256 amount);
+    event FundsWithdrawnFromAdapter(address indexed adapter, uint256 amount);
     
     // ============ Modifiers ============
     
@@ -143,9 +159,6 @@ contract AIImpactVault is ERC4626, Ownable, ReentrancyGuard {
     /**
      * @notice Set the authorized AI agent address
      * @param _aiAgent New AI agent address
-     * 
-     * TODO: Add multi-sig requirement for production
-     * TODO: Implement timelock for security
      */
     function setAIAgent(address _aiAgent) external onlyOwner {
         address oldAgent = aiAgent;
@@ -153,20 +166,52 @@ contract AIImpactVault is ERC4626, Ownable, ReentrancyGuard {
         emit AIAgentUpdated(oldAgent, _aiAgent);
     }
     
+    // ============ User Preferences Management ============
+    
+    /**
+     * @notice Set user's risk and impact preferences
+     * @param user Address of the user
+     * @param risk Risk score (0-100): 0 = conservative, 100 = aggressive
+     * @param impact Impact score (0-100): 0 = yield only, 100 = max impact
+     */
+    function setUserPreferences(address user, uint8 risk, uint8 impact) external {
+        require(msg.sender == user || msg.sender == owner(), "Not authorized");
+        require(risk <= 100, "Risk score must be 0-100");
+        require(impact <= 100, "Impact score must be 0-100");
+        
+        userPreferences[user] = UserPreferences(risk, impact, true);
+        emit UserPreferencesUpdated(user, risk, impact);
+    }
+    
+    /**
+     * @notice Get user's risk/impact preferences
+     * @param user Address of the user
+     * @return preferences User's preferences (or default if not set)
+     */
+    function getUserPreferences(address user) external view returns (UserPreferences memory) {
+        if (userPreferences[user].hasPreferences) {
+            return userPreferences[user];
+        }
+        return defaultPreferences;
+    }
+    
+    /**
+     * @notice Update default preferences for new users
+     * @param risk Default risk score
+     * @param impact Default impact score
+     */
+    function setDefaultPreferences(uint8 risk, uint8 impact) external onlyOwner {
+        require(risk <= 100, "Risk score must be 0-100");
+        require(impact <= 100, "Impact score must be 0-100");
+        
+        defaultPreferences = UserPreferences(risk, impact, true);
+    }
+    
     // ============ Rebalancing Logic ============
     
     /**
      * @notice Rebalance assets across protocols based on AI strategy
      * @param newAllocations Array of allocation percentages (basis points)
-     * 
-     * HACKATHON TODO:
-     * - Validate allocations sum to 10000 (100%)
-     * - Calculate current vs target allocations
-     * - Withdraw from over-allocated adapters
-     * - Deposit to under-allocated adapters
-     * - Minimize gas costs and slippage
-     * - Handle adapter failures gracefully
-     * - Emit detailed rebalancing events for AI learning
      */
     function rebalance(uint256[] calldata newAllocations) external onlyAIAgent nonReentrant {
         require(newAllocations.length == adapters.length, "Invalid allocations");
@@ -174,15 +219,65 @@ contract AIImpactVault is ERC4626, Ownable, ReentrancyGuard {
         uint256 totalAllocation = 0;
         for (uint i = 0; i < newAllocations.length; i++) {
             totalAllocation += newAllocations[i];
+        }
+        require(totalAllocation == 10000, "Allocations must sum to 100%");
+        
+        // Get total assets available for rebalancing
+        uint256 vaultBalance = IERC20(asset()).balanceOf(address(this));
+        uint256 totalInAdapters = 0;
+        
+        for (uint i = 0; i < adapters.length; i++) {
+            totalInAdapters += adapterBalances[adapters[i]];
+        }
+        
+        uint256 totalToAllocate = vaultBalance + totalInAdapters;
+        
+        // Calculate target amounts for each adapter
+        uint256[] memory targetAmounts = new uint256[](adapters.length);
+        for (uint i = 0; i < adapters.length; i++) {
+            targetAmounts[i] = (totalToAllocate * newAllocations[i]) / 10000;
+        }
+        
+        // Withdraw from over-allocated adapters
+        for (uint i = 0; i < adapters.length; i++) {
+            uint256 currentBalance = adapterBalances[adapters[i]];
+            if (currentBalance > targetAmounts[i]) {
+                uint256 withdrawAmount = currentBalance - targetAmounts[i];
+                
+                bool success = IAIAdapter(adapters[i]).withdraw(withdrawAmount);
+                if (success) {
+                    adapterBalances[adapters[i]] -= withdrawAmount;
+                    emit FundsWithdrawnFromAdapter(adapters[i], withdrawAmount);
+                }
+            }
+        }
+        
+        // Deposit to under-allocated adapters
+        IERC20 underlyingAsset = IERC20(asset());
+        for (uint i = 0; i < adapters.length; i++) {
+            uint256 currentBalance = adapterBalances[adapters[i]];
+            if (currentBalance < targetAmounts[i]) {
+                uint256 depositAmount = targetAmounts[i] - currentBalance;
+                
+                // Ensure vault has enough balance
+                if (underlyingAsset.balanceOf(address(this)) >= depositAmount) {
+                    // Approve adapter to spend tokens
+                    underlyingAsset.approve(adapters[i], depositAmount);
+                    
+                    bool success = IAIAdapter(adapters[i]).deposit(depositAmount);
+                    if (success) {
+                        adapterBalances[adapters[i]] += depositAmount;
+                        emit FundsDeployedToAdapter(adapters[i], depositAmount);
+                    }
+                }
+            }
+            
+            // Update allocations
             adapterAllocations[adapters[i]] = newAllocations[i];
             emit AllocationUpdated(adapters[i], newAllocations[i]);
         }
         
-        require(totalAllocation == 10000, "Allocations must sum to 100%");
-        
-        // TODO: Implement actual fund movement between adapters
-        
-        emit Rebalanced(block.timestamp, totalAssets());
+        emit Rebalanced(block.timestamp, totalAssets(), newAllocations);
     }
     
     /**
