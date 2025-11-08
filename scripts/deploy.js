@@ -17,14 +17,9 @@ async function main() {
   console.log("Deploying contracts with account:", deployer.address);
   console.log("Account balance:", (await ethers.provider.getBalance(deployer.address)).toString());
   
-  // TODO: Replace with actual token address (e.g., USDC on testnet)
-  // For local testing, deploy a mock ERC20
-  console.log("\n1. Deploying mock underlying asset...");
-  const MockERC20 = await ethers.getContractFactory("MockERC20");
-  const underlyingAsset = await MockERC20.deploy("Mock USDC", "mUSDC", 6);
-  await underlyingAsset.waitForDeployment();
-  const assetAddress = await underlyingAsset.getAddress();
-  console.log("Mock asset deployed to:", assetAddress);
+  // Use real USDC on Sepolia testnet
+  const assetAddress = "0x94a9D9AC8a22534E3FaCa9F4e7F2E2cf85d5E4C8"; // USDC on Sepolia
+  console.log("Using USDC on Sepolia:", assetAddress);
   
   // Deploy AIImpactVault
   console.log("\n2. Deploying AIImpactVault...");
@@ -40,7 +35,7 @@ async function main() {
   
   // Deploy adapters
   console.log("\n3. Deploying protocol adapters...");
-  
+
   const AaveAdapter = await ethers.getContractFactory("AaveAdapter");
   const aaveAdapter = await AaveAdapter.deploy(vaultAddress, assetAddress);
   await aaveAdapter.waitForDeployment();
@@ -79,15 +74,24 @@ async function main() {
   console.log("\n5. Registering adapters with vault...");
   await vault.addAdapter(aaveAdapterAddress);
   console.log("Aave adapter registered");
-  
+
   await vault.addAdapter(morphoAdapterAddress);
   console.log("Morpho adapter registered");
-  
+
   await vault.addAdapter(kalaniAdapterAddress);
   console.log("Kalani adapter registered");
-  
+
   await vault.addAdapter(uniAdapterAddress);
   console.log("UniswapV4 adapter registered");
+
+  // Set Aave pool address for Sepolia testnet after all adapters are registered
+  const AAVE_POOL_SEPOLIA = "0x6Ae43d3271ff6888e7Fc43Fd7321a503ff738951";
+  try {
+    await vault.setAavePool(aaveAdapterAddress, AAVE_POOL_SEPOLIA);
+    console.log("AaveAdapter configured with Sepolia pool:", AAVE_POOL_SEPOLIA);
+  } catch (error) {
+    console.log("Warning: Could not set Aave pool (may not be available on Sepolia):", error.message);
+  }
   
   // Set AI agent (for now, use deployer)
   console.log("\n6. Setting AI agent address...");

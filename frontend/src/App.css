@@ -1,9 +1,11 @@
 .app {
   min-height: 100vh;
+  background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  color: #fff;
 }
 
 .main-content {
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: 2rem;
 }
@@ -13,74 +15,141 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-height: 70vh;
+  min-height: 60vh;
   text-align: center;
+  padding: 2rem;
 }
 
 .logo-large {
-  width: 300px;
-  height: 300px;
+  width: 120px;
+  height: 120px;
   margin-bottom: 2rem;
-  animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-20px);
-  }
+  filter: drop-shadow(0 0 20px rgba(212, 175, 55, 0.3));
 }
 
 .connect-prompt h2 {
   font-size: 2.5rem;
+  font-weight: 700;
   margin-bottom: 1rem;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .connect-prompt p {
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   color: #a0aec0;
   margin-bottom: 2rem;
+  max-width: 600px;
 }
 
 .connect-button-large {
   padding: 1rem 2rem;
-  font-size: 1.1rem;
+  font-size: 1.25rem;
   font-weight: 600;
+  background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
   color: white;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
   border-radius: 12px;
-  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
 }
 
 .connect-button-large:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+  box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
 }
 
 .action-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  grid-template-columns: 1fr 1fr;
   gap: 2rem;
   margin: 2rem 0;
 }
 
-@media (max-width: 768px) {
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 1024px) {
   .action-grid {
     grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
-  
-  .logo-large {
-    width: 200px;
-    height: 200px;
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 1rem;
   }
-  
+
+  .connect-prompt {
+    min-height: 50vh;
+    padding: 1rem;
+  }
+
   .connect-prompt h2 {
     font-size: 2rem;
+  }
+
+  .connect-prompt p {
+    font-size: 1.1rem;
+  }
+
+  .connect-button-large {
+    padding: 0.875rem 1.5rem;
+    font-size: 1.1rem;
+  }
+
+  .action-grid {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 0.5rem;
+  }
+
+  .connect-prompt h2 {
+    font-size: 1.75rem;
+  }
+
+  .connect-prompt p {
+    font-size: 1rem;
+  }
+
+  .connect-button-large {
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
   }
 }

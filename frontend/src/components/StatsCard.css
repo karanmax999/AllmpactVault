@@ -1,0 +1,252 @@
+.stats-card {
+  position: relative;
+  overflow: hidden;
+  min-height: 140px;
+}
+
+.stats-card-content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 100%;
+}
+
+.stats-icon-wrapper {
+  flex-shrink: 0;
+}
+
+.stats-icon-bg {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.stats-icon-bg::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), transparent);
+  border-radius: 50%;
+}
+
+.stats-icon {
+  color: var(--color-black);
+  z-index: 2;
+  position: relative;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.stats-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.stats-title {
+  color: var(--color-light-gold);
+  font-size: 14px;
+  font-weight: 500;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+.stats-value {
+  color: var(--color-white);
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.stats-subtitle {
+  color: var(--color-medium-gray);
+  font-size: 12px;
+  font-weight: 400;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.stats-card-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+  transition: left 0.8s;
+  pointer-events: none;
+}
+
+.stats-card:hover .stats-card-shine {
+  left: 100%;
+}
+
+/* ANIMATIONS */
+@keyframes statsPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.stats-card-animated {
+  animation: statsPulse 2s ease-in-out infinite;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .stats-card-content {
+    gap: 12px;
+  }
+
+  .stats-icon-bg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .stats-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .stats-value {
+    font-size: 24px;
+  }
+
+  .stats-title {
+    font-size: 13px;
+  }
+
+  .stats-subtitle {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-card-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .stats-icon-bg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stats-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .stats-value {
+    font-size: 20px;
+  }
+
+  .stats-title {
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+
+  .stats-subtitle {
+    font-size: 10px;
+  }
+}
+
+/* SPECIAL VARIANTS */
+.stats-card-compact {
+  min-height: 120px;
+}
+
+.stats-card-compact .stats-value {
+  font-size: 24px;
+}
+
+.stats-card-large {
+  min-height: 160px;
+}
+
+.stats-card-large .stats-value {
+  font-size: 32px;
+}
+
+.stats-card-large .stats-icon-bg {
+  width: 64px;
+  height: 64px;
+}
+
+/* THEME VARIANTS */
+.stats-card-secondary {
+  border-color: rgba(183, 110, 121, 0.3);
+}
+
+.stats-card-secondary .stats-icon-bg {
+  background: var(--gradient-accent);
+}
+
+.stats-card-secondary .stats-value {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* LOADING STATE */
+.stats-card-loading .stats-value {
+  background: var(--color-medium-gray);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* SUCCESS STATE */
+.stats-card-success .stats-icon-bg {
+  background: var(--gradient-primary);
+  animation: successGlow 0.6s ease-out;
+}
+
+@keyframes successGlow {
+  0% {
+    box-shadow: 0 4px 20px rgba(207, 181, 59, 0.3);
+  }
+  50% {
+    box-shadow: 0 4px 30px rgba(207, 181, 59, 0.6);
+  }
+  100% {
+    box-shadow: 0 4px 20px rgba(207, 181, 59, 0.3);
+  }
+}
+
+/* FOCUS STYLES */
+.stats-card:focus-within {
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold-glow);
+}

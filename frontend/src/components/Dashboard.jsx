@@ -1,79 +1,156 @@
+import { motion } from 'framer-motion';
+import { DollarSign, TrendingUp, Target, Network, BarChart3 } from 'lucide-react';
+import StatsCard from './StatsCard';
 import './Dashboard.css';
 
 function Dashboard({ vaultData }) {
+  console.log("Dashboard component loaded");
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.6, ease: "easeOut" }
+    }
+  };
+
   return (
-    <div className="dashboard">
-      <h2 className="dashboard-title">Vault Overview</h2>
-      
-      <div className="stats-grid">
-        <div className="stat-card">
-          <div className="stat-icon">💰</div>
-          <div className="stat-content">
-            <p className="stat-label">Total Value Locked</p>
-            <p className="stat-value">${parseFloat(vaultData.totalAssets).toLocaleString()}</p>
-            <p className="stat-subtext">USDC</p>
-          </div>
-        </div>
-        
-        <div className="stat-card">
-          <div className="stat-icon">📈</div>
-          <div className="stat-content">
-            <p className="stat-label">Current APY</p>
-            <p className="stat-value">{vaultData.currentAPY}%</p>
-            <p className="stat-subtext">Weighted average</p>
-          </div>
-        </div>
-        
-        <div className="stat-card">
-          <div className="stat-icon">🎯</div>
-          <div className="stat-content">
-            <p className="stat-label">Your Shares</p>
-            <p className="stat-value">{parseFloat(vaultData.userShares).toFixed(4)}</p>
-            <p className="stat-subtext">aiUSDC tokens</p>
-          </div>
-        </div>
-        
-        <div className="stat-card">
-          <div className="stat-icon">🌐</div>
-          <div className="stat-content">
-            <p className="stat-label">Active Protocols</p>
-            <p className="stat-value">{vaultData.adapters.length}</p>
-            <p className="stat-subtext">Aave, Morpho, UniV4</p>
-          </div>
-        </div>
-      </div>
-      
+    <motion.div
+      className="dashboard"
+      variants={containerVariants}
+      initial="hidden"
+      animate="visible"
+    >
+      <motion.div
+        className="dashboard-header"
+        variants={itemVariants}
+      >
+        <motion.h2
+          className="dashboard-title gradient-text"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+        >
+          <BarChart3 size={28} style={{ marginRight: '12px' }} />
+          Vault Overview
+        </motion.h2>
+        <motion.p
+          className="dashboard-subtitle"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
+        >
+          Real-time insights into your AI-optimized yield strategy
+        </motion.p>
+      </motion.div>
+
+      <motion.div
+        className="stats-grid"
+        variants={containerVariants}
+      >
+        <StatsCard
+          title="Total Value Locked"
+          value={vaultData.totalAssets}
+          subtitle="USDC"
+          icon={DollarSign}
+          delay={0.1}
+        />
+
+        <StatsCard
+          title="Current APY"
+          value={vaultData.currentAPY}
+          subtitle="Weighted average"
+          icon={TrendingUp}
+          delay={0.2}
+        />
+
+        <StatsCard
+          title="Your Shares"
+          value={vaultData.userShares}
+          subtitle="Vault tokens owned"
+          icon={Target}
+          delay={0.3}
+        />
+
+        <StatsCard
+          title="Active Protocols"
+          value={vaultData.adapters.length.toString()}
+          subtitle="Aave, Morpho, UniV4"
+          icon={Network}
+          delay={0.4}
+        />
+      </motion.div>
+
       {vaultData.allocations.length > 0 && (
-        <div className="allocations-section">
-          <h3 className="allocations-title">Protocol Allocations</h3>
-          <div className="allocations-bars">
+        <motion.div
+          className="allocations-section glass-card slide-up"
+          variants={itemVariants}
+        >
+          <motion.h3
+            className="allocations-title gradient-text"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+          >
+            Protocol Allocations
+          </motion.h3>
+          <motion.div
+            className="allocations-bars"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
             {vaultData.allocations.map((item, index) => {
               const percentage = Number(item.allocation) / 100;
               const protocolNames = ['Aave', 'Morpho', 'Kalani', 'UniswapV4'];
-              const colors = ['#2ECC71', '#3498DB', '#9B59B6', '#E74C3C'];
-              
+              const protocolIcons = ['🏦', '🔄', '🎯', '🔗'];
+              const colors = ['#B6509E', '#00D395', '#F59E0B', '#FF007A'];
+
               return percentage > 0 ? (
-                <div key={index} className="allocation-item">
+                <motion.div
+                  key={index}
+                  className="allocation-item"
+                  variants={itemVariants}
+                  whileHover={{ scale: 1.02 }}
+                  transition={{ type: "spring", stiffness: 300 }}
+                >
                   <div className="allocation-header">
-                    <span className="protocol-name">{protocolNames[index] || `Protocol ${index + 1}`}</span>
+                    <div className="protocol-info">
+                      <span className="protocol-icon">{protocolIcons[index]}</span>
+                      <span className="protocol-name">{protocolNames[index] || `Protocol ${index + 1}`}</span>
+                    </div>
                     <span className="allocation-percent">{percentage.toFixed(1)}%</span>
                   </div>
                   <div className="allocation-bar-bg">
-                    <div 
+                    <motion.div
                       className="allocation-bar-fill"
-                      style={{ 
-                        width: `${percentage}%`,
-                        background: colors[index % colors.length]
+                      style={{
+                        background: `linear-gradient(90deg, ${colors[index % colors.length]}, ${colors[index % colors.length]}dd)`
                       }}
+                      initial={{ width: 0 }}
+                      animate={{ width: `${percentage}%` }}
+                      transition={{ duration: 1, delay: 0.6 + index * 0.1, ease: "easeOut" }}
                     />
                   </div>
-                </div>
+                </motion.div>
               ) : null;
             })}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
-    </div>
+    </motion.div>
   );
 }
 

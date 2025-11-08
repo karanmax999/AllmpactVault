@@ -1,32 +1,359 @@
+/* EMERGENCY FIX - Ensure all text is visible */
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  color: white !important;
+}
+
+#root > div {
+  background: #0a0a0a !important;
+  min-height: 100vh !important;
+}
+
+h1, h2, h3, h4, h5, h6, p, span, div, button, input, label {
+  color: white !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* Gold accents */
+.gold-text {
+  color: #D4AF37 !important;
+}
+
+/* BLACK & GOLD LUXURY THEME - AIImpactVault */
+
+:root {
+  /* PRIMARY COLORS */
+  --color-black: #0a0a0a;
+  --color-deep-black: #000000;
+  --color-gold: #D4AF37;
+  --color-light-gold: #FFD700;
+  --color-rose-gold: #B76E79;
+
+  /* SUPPORTING COLORS */
+  --color-dark-gray: #1a1a1a;
+  --color-medium-gray: #2a2a2a;
+  --color-light-gray: #808080;
+  --color-white: #FFFFFF;
+  --color-success-gold: #CFB53B;
+  --color-warning-gold: #DAA520;
+  --color-error-red: #8B0000;
+
+  /* GRADIENTS */
+  --gradient-primary: linear-gradient(135deg, #D4AF37 0%, #FFD700 100%);
+  --gradient-secondary: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+  --gradient-accent: linear-gradient(135deg, #D4AF37 0%, #B76E79 100%);
+  --gradient-overlay: linear-gradient(180deg, rgba(212,175,55,0.1) 0%, rgba(0,0,0,0.8) 100%);
+
+  /* EFFECTS */
+  --shadow-gold-glow: 0 0 20px rgba(212, 175, 55, 0.5);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.8);
+  --border-gold: 1px solid rgba(212, 175, 55, 0.3);
+
+  /* TYPOGRAPHY */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-secondary: 'Montserrat', sans-serif;
+
+  /* SPACING */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* BORDER RADIUS */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* TRANSITIONS */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-primary);
+  background: var(--color-black);
+  color: var(--color-white);
+  min-height: 100vh;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-  color: #fff;
-  min-height: 100vh;
+  overflow-x: hidden;
 }
 
 code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
-button {
-  cursor: pointer;
+/* GOLD GLOW ANIMATION */
+@keyframes goldGlow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.6), 0 0 30px rgba(212, 175, 55, 0.4);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* GLASSMORPHISM UTILITIES */
+.glass-card {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: var(--border-gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-card-hover {
+  transition: var(--transition-normal);
+}
+
+.glass-card-hover:hover {
+  background: rgba(0, 0, 0, 0.9);
+  border-color: rgba(212, 175, 55, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9);
+}
+
+.gold-border {
+  border: var(--border-gold);
+  border-radius: var(--radius-md);
+}
+
+.gold-glow {
+  animation: goldGlow 2s ease-in-out infinite;
+}
+
+.shimmer-effect {
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* TEXT GRADIENTS */
+.gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-secondary {
+  background: var(--gradient-accent);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* BUTTON BASE STYLES */
+.btn {
+  font-family: var(--font-primary);
+  font-weight: 600;
   border: none;
-  outline: none;
-  font-family: inherit;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-normal);
+  position: relative;
+  overflow: hidden;
 }
 
-input, select {
-  font-family: inherit;
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.btn:hover::before {
+  left: 100%;
+}
+
+/* INPUT STYLES */
+.input-field {
+  background: var(--color-deep-black);
+  border: var(--border-gold);
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+  font-family: var(--font-primary);
+  padding: var(--spacing-md);
+  transition: var(--transition-normal);
+  width: 100%;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.input-field::placeholder {
+  color: var(--color-light-gray);
+}
+
+/* CARD STYLES */
+.card {
+  background: var(--color-deep-black);
+  border: var(--border-gold);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-card);
+  transition: var(--transition-normal);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.9);
+}
+
+/* LOADING SPINNER */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-medium-gray);
+  border-top: 3px solid var(--color-gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* RESPONSIVE UTILITIES */
+@media (max-width: 768px) {
+  :root {
+    --spacing-lg: 1rem;
+    --spacing-xl: 1.5rem;
+    --spacing-2xl: 2rem;
+  }
+
+  .card {
+    padding: var(--spacing-md);
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --spacing-md: 0.75rem;
+    --spacing-lg: 1rem;
+    --spacing-xl: 1.25rem;
+  }
+}
+
+/* SCROLLBAR STYLING */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-light-gold);
+}
+
+/* SELECTION STYLING */
+::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: var(--color-white);
+}
+
+/* FOCUS STYLING */
+*:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* LEGACY SUPPORT - Keep existing utilities for transition */
+.glass-input {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  border: var(--border-gold);
+  border-radius: var(--radius-md);
+  color: var(--color-white);
+  padding: 12px 16px;
+  font-size: 16px;
+}
+
+.glass-input:focus {
+  outline: none;
+  border-color: var(--color-gold);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.glass-input::placeholder {
+  color: var(--color-light-gray);
+}
+
+/* Animation Utilities */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Protocol Colors */
+.protocol-aave { color: #B6509E; }
+.protocol-morpho { color: #00D395; }
+.protocol-kalani { color: #F59E0B; }
+.protocol-uniswap { color: #FF007A; }

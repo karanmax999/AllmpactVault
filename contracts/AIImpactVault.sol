@@ -165,6 +165,18 @@ contract AIImpactVault is ERC4626, Ownable, ReentrancyGuard {
         aiAgent = _aiAgent;
         emit AIAgentUpdated(oldAgent, _aiAgent);
     }
+
+    /**
+     * @notice Set Aave pool address for AaveAdapter
+     * @param adapter AaveAdapter address
+     * @param pool Aave pool address
+     */
+    function setAavePool(address adapter, address pool) external onlyOwner {
+        require(isAdapter[adapter], "Not a registered adapter");
+        // Direct call to AaveAdapter's setAavePool function
+        (bool success,) = adapter.call(abi.encodeWithSignature("setAavePool(address)", pool));
+        require(success, "Failed to set Aave pool");
+    }
     
     // ============ User Preferences Management ============
     

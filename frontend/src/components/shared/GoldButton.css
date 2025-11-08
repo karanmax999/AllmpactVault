@@ -1,0 +1,211 @@
+.gold-btn {
+  position: relative;
+  font-family: var(--font-primary);
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: var(--transition-normal);
+  overflow: hidden;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 14px;
+}
+
+.gold-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.gold-btn-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.gold-btn-shine {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.3), transparent);
+  transition: left 0.6s;
+}
+
+/* PRIMARY VARIANT */
+.gold-btn-primary {
+  background: var(--gradient-primary);
+  color: var(--color-black);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.gold-btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+}
+
+.gold-btn-primary:hover .gold-btn-shine {
+  left: 100%;
+}
+
+.gold-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+
+/* SECONDARY VARIANT */
+.gold-btn-secondary {
+  background: rgba(0, 0, 0, 0.8);
+  color: var(--color-gold);
+  border: var(--border-gold);
+  backdrop-filter: blur(10px);
+}
+
+.gold-btn-secondary:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.1);
+  border-color: var(--color-light-gold);
+  color: var(--color-light-gold);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.gold-btn-secondary:hover .gold-btn-shine {
+  left: 100%;
+}
+
+/* OUTLINE VARIANT */
+.gold-btn-outline {
+  background: transparent;
+  color: var(--color-gold);
+  border: 2px solid var(--color-gold);
+}
+
+.gold-btn-outline:hover:not(:disabled) {
+  background: var(--color-gold);
+  color: var(--color-black);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-gold-glow);
+}
+
+.gold-btn-outline:hover .gold-btn-shine {
+  left: 100%;
+}
+
+/* GHOST VARIANT */
+.gold-btn-ghost {
+  background: transparent;
+  color: var(--color-gold);
+  border: none;
+}
+
+.gold-btn-ghost:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--color-light-gold);
+}
+
+/* SIZE VARIANTS */
+.gold-btn-sm {
+  padding: 8px 16px;
+  font-size: 12px;
+  min-height: 36px;
+}
+
+.gold-btn-md {
+  padding: 12px 24px;
+  font-size: 14px;
+  min-height: 44px;
+}
+
+.gold-btn-lg {
+  padding: 16px 32px;
+  font-size: 16px;
+  min-height: 52px;
+}
+
+.gold-btn-xl {
+  padding: 20px 40px;
+  font-size: 18px;
+  min-height: 60px;
+}
+
+/* LOADING STATE */
+.gold-btn-loading {
+  position: relative;
+  color: transparent !important;
+}
+
+.gold-btn-loading::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top: 2px solid currentColor;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 768px) {
+  .gold-btn {
+    font-size: 13px;
+    letter-spacing: 0.3px;
+  }
+
+  .gold-btn-md {
+    padding: 10px 20px;
+    min-height: 40px;
+  }
+
+  .gold-btn-lg {
+    padding: 14px 28px;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gold-btn-sm {
+    padding: 6px 12px;
+    font-size: 11px;
+    min-height: 32px;
+  }
+
+  .gold-btn-md {
+    padding: 8px 16px;
+    font-size: 13px;
+    min-height: 36px;
+  }
+}
+
+/* FOCUS STYLES */
+.gold-btn:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* ANIMATIONS */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+  }
+}
+
+.gold-btn-success {
+  animation: goldPulse 0.6s ease-out;
+}

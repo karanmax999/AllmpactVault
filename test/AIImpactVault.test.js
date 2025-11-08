@@ -239,13 +239,13 @@ describe("AIImpactVault", function () {
     });
     
     it("Should calculate weighted APY correctly", async function () {
-      // Set allocations: 50% Aave (5% APY), 50% Morpho (6% APY)
+      // Set allocations: 50% Aave (4.5% APY), 50% Morpho (5.2% APY)
       await vault.connect(aiAgent).rebalance([5000, 5000]);
       
       const currentAPY = await vault.getCurrentAPY();
       
-      // Expected: (500 * 0.5) + (600 * 0.5) = 550 (5.5%)
-      expect(currentAPY).to.equal(550);
+      // Expected: (450 * 0.5) + (520 * 0.5) = 485 (4.85%)
+      expect(currentAPY).to.equal(485);
     });
     
     it("Should return 0 APY when no adapters", async function () {
@@ -271,9 +271,9 @@ describe("AIImpactVault", function () {
     });
     
     it("Should return stub APY values", async function () {
-      expect(await aaveAdapter.getAPY()).to.equal(500); // 5%
-      expect(await morphoAdapter.getAPY()).to.equal(600); // 6%
-      expect(await uniAdapter.getAPY()).to.equal(700); // 7%
+      expect(await aaveAdapter.getAPY()).to.equal(450); // 4.5%
+      expect(await morphoAdapter.getAPY()).to.equal(520); // 5.2%
+      expect(await uniAdapter.getAPY()).to.equal(950); // 9.5%
     });
   });
   
